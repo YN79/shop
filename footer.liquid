@@ -1,0 +1,32 @@
+<footer class="chrome-footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="/" class="brand-wordmark footer-wordmark"><span>LUST</span><small>SHOP</small></a>
+      <p>Premium digital goods. A sharper way to shop.</p>
+    </div>
+    <div class="footer-links">
+      {% if store.supportEmail %}
+        <div class="footer-link-group">
+          <h2>SUPPORT</h2>
+          <a href="mailto:{{ store.supportEmail }}">Contact us</a>
+        </div>
+      {% endif %}
+      {% if store.termsOfService != blank or store.refundPolicy != blank or store.privacyPolicy != blank %}
+        <div class="footer-link-group">
+          <h2>INFORMATION</h2>
+          {% if store.termsOfService != blank %}<a href="/terms">Terms of Service</a>{% endif %}
+          {% if store.refundPolicy != blank %}<a href="/refund">Refund Policy</a>{% endif %}
+          {% if store.privacyPolicy != blank %}<a href="/privacy">Privacy Policy</a>{% endif %}
+        </div>
+      {% endif %}
+      <div class="footer-link-group">
+        <h2>ACCOUNT</h2>
+        <a href="/orders">My orders</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; {{ 'now' | date: '%Y' }} {{ store.name }}. All rights reserved.</span>
+    <span class="footer-signature">BUILT DIFFERENT.</span>
+  </div>
+</footer>

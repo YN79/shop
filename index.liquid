@@ -1,0 +1,86 @@
+{% layout 'default' %}
+
+{% plugin "categories.all" as categories %}
+{% assign selected_category_slug = categoryFilter.slug %}
+{% assign selected_category = null %}
+{% if selected_category_slug and categories %}
+  {% assign selected_category = categories | where: 'slug', selected_category_slug | first %}
+{% endif %}
+
+<section class="hero-section" aria-label="LUST SHOP introduction">
+  <div class="hero-image-wrap">
+    <img
+      src="{{ 'lust-shop-hero.webp' | asset_url }}"
+      alt="LUST SHOP — chrome lettering over a dramatic monochrome city skyline"
+      class="hero-image"
+      width="2048"
+      height="682"
+      fetchpriority="high"
+    >
+    <div class="hero-image-shade"></div>
+    <div class="hero-overlay-copy">
+      <span class="eyebrow"><span class="eyebrow-dot"></span> THE DIGITAL DESTINATION</span>
+      <h1>{{ settings.hero_heading | default: 'DIGITAL GOODS. NO COMPROMISE.' }}</h1>
+      {% if settings.hero_text != blank %}
+        <p>{{ settings.hero_text }}</p>
+      {% endif %}
+      <a href="#shop" class="chrome-cta">EXPLORE THE SHOP <span aria-hidden="true">↘</span></a>
+    </div>
+    <div class="hero-index" aria-hidden="true">L / 001</div>
+  </div>
+  <div class="hero-caption">
+    <span>CURATED DIGITAL PRODUCTS</span>
+    <span>EST. LUST SHOP</span>
+  </div>
+</section>
+
+<section id="shop" class="shop-section">
+  <div class="section-heading-row">
+    <div>
+      <span class="section-kicker">THE COLLECTION</span>
+      <h2>Explore the shop <span aria-hidden="true">↘</span></h2>
+    </div>
+    {% if settings.show_category_filter %}
+      <form method="get" action="/" class="category-filter">
+        <label for="category">FILTER</label>
+        {% plugin_block "categories/category-dropdown@1", placeholder: "All categories", selected: selected_category_slug %}
+        <noscript><button type="submit" class="filter-apply">Apply</button></noscript>
+      </form>
+    {% endif %}
+  </div>
+
+  {% if settings.show_customer_count and store.customerCount > 50 %}
+    <div class="trust-strip">
+      <span class="trust-mark">✦</span>
+      TRUSTED BY {{ store.customerCount }}+ CUSTOMERS
+    </div>
+  {% endif %}
+
+  {% if catalogUnavailable %}
+    <div id="catalog-unavailable" role="alert" class="catalog-message">
+      <p>We couldn't load the products right now.</p>
+      <a href="">Reload page</a>
+    </div>
+  {% else %}
+    {% assign visible_product_count = 0 %}
+    <ul id="product-grid" class="product-grid">
+      {% for product in products %}
+        {% assign product_hidden = false %}
+        {% if selected_category %}
+          {% unless selected_category.productIds contains product.id %}
+            {% assign product_hidden = true %}
+          {% endunless %}
+        {% endif %}
+        {% unless product_hidden %}
+          {% assign visible_product_count = visible_product_count | plus: 1 %}
+        {% endunless %}
+        <li data-category-product="{{ product.id }}" {% if product_hidden %}hidden{% endif %}>
+          {% render 'product-card', product: product, hidden: product_hidden %}
+        </li>
+      {% endfor %}
+    </ul>
+    <p id="category-empty" {% if visible_product_count > 0 %}hidden{% endif %} class="catalog-message">
+      No products are available in {% if selected_category %}{{ selected_category.name }}{% else %}this collection{% endif %} yet.
+    </p>
+  {% endif %}
+</section>

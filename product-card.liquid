@@ -1,0 +1,27 @@
+<a href="/products/{{ product.urlSlug }}" class="chrome-product-card">
+  <div class="product-image-frame">
+    {% if product.firstImageUrl %}
+      {{ product.firstImageUrl | image_tag: alt: product.name, class: 'product-image', widths: '320, 480, 600, 900, 1200', sizes: '(min-width: 1200px) 30vw, (min-width: 640px) 45vw, 100vw', lazy: hidden }}
+    {% else %}
+      {% render 'product-placeholder' %}
+    {% endif %}
+    <span class="product-view-mark" aria-hidden="true">↗</span>
+  </div>
+  <div class="product-card-info">
+    <div class="product-card-title-row">
+      <h3>{{ product.name }}</h3>
+      <span class="product-arrow" aria-hidden="true">↗</span>
+    </div>
+    {% if product.description %}
+      <p class="product-description">{{ product.description | markdown | strip_html | truncate: 88 }}</p>
+    {% endif %}
+    <div class="product-card-bottom">
+      {% if product.lowestVariantPrice %}
+        <span class="product-price">{{ product.lowestVariantPrice | money }}</span>
+      {% else %}
+        <span class="product-price">VIEW PRODUCT</span>
+      {% endif %}
+      <span class="product-discover">DISCOVER</span>
+    </div>
+  </div>
+</a>

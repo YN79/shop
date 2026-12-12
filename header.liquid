@@ -1,0 +1,32 @@
+<header class="chrome-header sticky top-0 z-30">
+  <div class="chrome-header-inner">
+    <a href="/" class="brand-lockup" aria-label="{{ store.name }} home">
+      {% if store.logoImageUrl %}
+        <img src="{{ store.logoImageUrl | image_url: width: 96 }}" alt="" width="38" height="38" class="brand-avatar">
+      {% else %}
+        <span class="brand-monogram" aria-hidden="true">L</span>
+      {% endif %}
+      <span class="brand-wordmark"><span>LUST</span><small>SHOP</small></span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="/" class="nav-link">Home</a>
+      <a href="/#shop" class="nav-link">Shop</a>
+      <a href="/orders" class="nav-link">My Orders</a>
+      {% if store.supportEmail %}
+        <a href="mailto:{{ store.supportEmail }}" class="nav-link">Support</a>
+      {% endif %}
+    </nav>
+
+    <div class="header-actions">
+      <a href="/orders" class="account-link" aria-label="My account">
+        <img src="{{ 'user.svg' | asset_url }}" alt="" width="17" height="17">
+      </a>
+      <button type="button" data-cart-open aria-label="Open cart" class="cart-button">
+        <img src="{{ 'cart.svg' | asset_url }}" alt="" width="17" height="17">
+        <nz-cart-counter hidden-when-empty class="cart-counter"></nz-cart-counter>
+      </button>
+    </div>
+  </div>
+  <div class="header-rule"></div>
+</header>

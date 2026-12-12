@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" style="--color-price: {{ settings.accent_color | default: '#D6D6D6' }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% render 'seo-head' %}
+    <meta name="theme-color" content="#050505">
+    {% if store.logoImageUrl %}
+      <link rel="icon" href="{{ store.logoImageUrl | image_url: width: 64 }}">
+    {% else %}
+      <link rel="icon" type="image/svg+xml" href="{{ 'store-icon.svg' | asset_url }}">
+    {% endif %}
+    <link rel="preload" href="{{ 'lust-shop-hero.webp' | asset_url }}" as="image" type="image/webp" fetchpriority="high">
+    <link rel="preload" href="{{ 'inter-latin.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ 'theme.css' | asset_url }}">
+    {{ content_for_head }}
+  </head>
+  <body class="h-screen overflow-hidden antialiased p-0 bg-canvas">
+    <div class="page-bg bg-surface min-h-full h-full overflow-y-auto overscroll-contain">
+      <div class="container px-4 sm:px-6 lg:px-8 flex flex-col gap-12 lg:gap-20 mx-auto">
+        {% section 'header' %}
+        <main id="main-content" class="flex flex-col gap-14 lg:gap-20" role="main">
+          {{ content_for_layout }}
+        </main>
+        {% section 'footer' %}
+      </div>
+    </div>
+    <nz-cart-drawer store-id="{{ store.id }}"></nz-cart-drawer>
+    {{ content_for_scripts }}
+  </body>
+</html>
